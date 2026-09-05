@@ -317,7 +317,7 @@ attach_geo_to_dguids <- function(
   dguids_geo = join_into_geometry_by_dguid(dguids = dguids_df$dguid, join_by_dguid = TRUE)
 
 
-  remaining_dguid <- dguids_df |>anti_join(dguids_geo, by = 'dguid')
+  remaining_dguid <- dguids_df |> anti_join(dguids_geo, by = 'dguid')
 
   if(nrow(remaining_dguid) == 0){
     ret_val <- 
@@ -413,3 +413,6 @@ attach_geo_to_dguids <- function(
     ) 
   as_cansim_sf(ret_val)
 }
+
+
+

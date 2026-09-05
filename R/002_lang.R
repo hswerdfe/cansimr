@@ -85,7 +85,7 @@ clean_language1 <- function(x, n = 1){clean_language(x,n)}
 # clean_year4(2026)
 # clean_year4(1926)
 clean_year4 <- function(x){
-  x_str <- as.character(x)
+  x_str <- as.character(x) |> stringr::str_pad(width = 2, side = "left", pad = "0")
   x_int <- as.integer(x)
   dplyr::case_when(
     nchar(x_str) == 4 ~ x_int,
@@ -99,7 +99,7 @@ clean_year4 <- function(x){
 # clean_year2(2019)
 # clean_year2(1975)
 clean_year2 <- function(x, year2_int_or_char = 'int'){
-  x_str <- as.character(x)
+  x_str <- as.character(x) |> stringr::str_pad(width = 2, side = "left", pad = "0")
   x_int <- as.integer(x)
   ret_val <- 
     dplyr::case_when(

@@ -208,3 +208,45 @@ cansim_download <- function(
   
   list.files(full_dir, full.names = TRUE)
 }
+
+
+
+
+
+
+#' cansim_drop_geo_hard_cache_all
+#'
+#' 
+#'  Removes the harddrive cache of all table related files
+#' 
+#' @param cansimTableNumber 
+#' @param possible_langs
+#' @returns
+#' @export
+#' @examples
+#'   cansim_drop_table_hard_cache(cansimTableNumber = '14-10-0453')
+cansim_drop_table_hard_cache <- function(
+    cansimTableNumber, 
+    possible_langs = c('en', 'fr'),
+    ...
+){
+
+ possible_langs |>
+  purrr::walk(\(language){
+    local_file <- cansim_dowloaded_file(cansimTableNumber = cansimTableNumber, language = language, ...)
+    extracted_dir <- cansim_data_extracted_to(cansimTableNumber = cansimTableNumber, language = language)
+
+    # Delete the local file if it exists
+    if (fs::file_exists(local_file)) {
+      fs::file_delete(local_file)
+    }
+
+    # Delete the directory and all contents if it exists
+    if (fs::dir_exists(extracted_dir)) {
+      fs::dir_delete(extracted_dir)
+    }
+  })
+
+}
+
+ 

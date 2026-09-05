@@ -53,6 +53,13 @@ cansim_table_title <- function(dat){
 }
 
 
+cansim_frequecy <- function(dat){
+  curr_lang <- attr(dat, 'language')
+  nm <- cansim_default_frequency(curr_lang)
+  md = attr(dat, 'metadata')
+  md$info[[nm]]
+}
+
 
 cansim_date_parse <- function(x){
 # 1. Standardize Quarters (e.g., 2024-Q1 -> 2024-01-01)
@@ -67,30 +74,60 @@ cansim_date_parse <- function(x){
 
 
 
-
 cansim_default_theme <- function(){
   theme_minimal() +
     theme(
       plot.title = element_text(hjust = 0.5, size = 18, face = "bold"),
       plot.subtitle = element_text(hjust = 0.5, size = 14),
-      plot.margin = margin(t = 20, r = 10, b = 10, l = 10), # Top margin of 20pt,
-      # Adds a grey border around each facet
-      panel.border = element_rect(color = "grey80", fill = NA, size = 1),
       
-      # Ensures there is a slight gap between facets so the borders are distinct
+      # 1. Larger Caption
+      plot.caption = element_text(size = 12), 
+      
+      # 2. Larger Legend Text (Title and Keys)
+      legend.title = element_text(size = 14),
+      legend.text = element_text(size = 12),
+      
+      # 3. Larger X and Y Axis Labels and Titles
+      axis.title = element_text(size = 14), # For "X Title" and "Y Title"
+      axis.text = element_text(size = 12),  # For the actual numbers/labels on the axes
+      
+      # 4. Larger Facet Labels (Strips)
+      strip.text = element_text(size = 14, face = "bold"), 
+      
+      plot.margin = margin(t = 20, r = 10, b = 10, l = 10), 
+      panel.border = element_rect(color = "grey80", fill = NA, linewidth = 1), # Updated size to linewidth
       panel.spacing = unit(0.5, "lines")
     )
 }
 
 
+# dat <- cansim_get('18-10-0251')
+# dat_root <- dat |> cansim_table_filter_root_vectors()
+# dat_root |> cansim_time_plot()
 
 
 
+# dat <- cansim_get('18-10-0265')
+# dat_root <- dat |> cansim_table_filter_root_vectors()
+# dat_root |> cansim_time_plot()
+
+# dat <- cansim_get('18-10-0272')
+# dat |> cansim_time_plot()
+# dat_root <- dat |> cansim_table_filter_root_vectors()
+# dat <- dat_root |> cansim_table_filter(north_american_product_classification_system_napcs == 'Diesel fuel [261221]') |>
+#   cansim_plot_map(dat)
 
 
-# dat_f |> distinct(facteur_scalaire, identificateur_scalaire, unite_de_mesure, identificateur_dunite_de_mesure)
-# dat_e |> distinct(scalar_factor , scalar_id , uom, uom_id)
-#dat <- dat_e
+# dat <- cansim_get('32-10-0056')|> cansim_table_filter_root_vectors()
+# dat |> cansim_time_plot()
+
+# coord <- dat |> cansim_table_filter(commodities == 'Equity') |> pull(coordinate) |> unique()
+# dat |> cansim_get_fulltable() |> cansim_table_children(coord = coord, i_dim = 1) |>  
+#   cansim_plot_map()
+
+# # dat_f |> distinct(facteur_scalaire, identificateur_scalaire, unite_de_mesure, identificateur_dunite_de_mesure)
+# # dat_e |> distinct(scalar_factor , scalar_id , uom, uom_id)
+# #dat <- dat_e
 
 
 cansim_time_plot <- function(

@@ -1,0 +1,35 @@
+Category	All classes	Lowest quintile	Second quintile	Third quintile	Fourth quintile	Highest quintile
+Number of households in sample	16389	3616	3653	3354	3102	2664
+Estimated number of households	11552000	2310400	2310400	2310400	2310400	2310400
+Food	6438	3272	4978	6319	7666	9954
+Shelter	10738	5657	7594	10198	13001	17242
+Principal accommodation	10159	5547	7329	9794	12290	15835
+Rented living quarters	2454	3422	3154	2761	1688	1245
+Owned living quarters	5935	1176	2762	5310	8472	11954
+Water, fuel and electricity	1770	949	1413	1723	2130	2636
+Other accommodation	579	110	264	404	711	1407
+Household operation	2619	1214	1844	2482	3111	4442
+Communications	1110	622	868	1107	1308	1645
+Child care expenses	295	66	125	238	405	644
+Pet expenses	293	114	211	317	357	467
+Other household operation	920	411	641	820	1041	1686
+Household furnishings and equipment	1655	443	915	1414	1992	3511
+Clothing	2398	715	1408	2082	2927	4859
+Transportation	7596	1909	4689	6952	9557	14871
+Private transportation	6951	1603	4247	6403	8842	13658
+Public transportation	645	305	442	549	715	1213
+Health care	1420	680	1186	1471	1623	2138
+Personal care	960	402	691	891	1161	1656
+Recreation	3453	931	1735	2888	4389	7322
+Reading materials and other printed matter	276	112	194	256	328	488
+Education	898	313	393	594	1018	2173
+Tobacco products and alcoholic beverages	1313	662	1019	1406	1608	1867
+Tobacco products and smokers' supplies	612	433	596	718	712	604
+Alcoholic beverages	700	229	423	688	897	1264
+Games of chance expense (net)	267	160	246	265	324	338
+Miscellaneous expenditures	865	254	521	780	989	1779
+Total current consumption	40894	16724	27413	37998	49693	72641
+Personal taxes	12218	582	3400	8081	14194	34833
+Personal insurance payments and pension contributions	3125	297	1269	2789	4454	6817
+Gifts of money and contributions	1259	449	904	1081	1383	2478
+Total expenditure	57496	18052	32986	49949	69723	116769

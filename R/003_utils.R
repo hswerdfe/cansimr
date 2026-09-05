@@ -10,7 +10,7 @@ require(glueDo)
 require(tools)
 require(stringdist)
 require(archive)
-library(httr2)
+require(httr2)
 
 
 #' create_dir_if
@@ -189,7 +189,10 @@ cansim_read_csv <- function(
 #'z - Zee')
 #')
 #' 
-lvl_from_name <- function(nm, lookup){
+lvl_from_name <- function(
+  nm, 
+  lookup, 
+  min_lookup_string_sim = cansim_default_min_lookup_string_sim()){
 
 
   if ( nrow(lookup) == 0 ){
@@ -226,6 +229,7 @@ lvl_from_name <- function(nm, lookup){
   # fuzzy fallback
   tmp <- lookup |>
     mutate(sim = stringdist::stringsim(name, nm, method = 'jw')) |>
+    filter(sim >= min_lookup_string_sim ) |>
     slice_max(order_by = sim, n = 1, with_ties = FALSE)
   
 
@@ -319,8 +323,7 @@ download_file_wrapper <- function(
 # }
 
 
-cansim_default_timeout_full <- cansim_default_closure_maker(900)
-cansim_default_timeout_connect <- cansim_default_closure_maker(5)
+
 
 
 
@@ -385,10 +388,15 @@ download_extract_zip <- function(
     file.remove(full_local_file)
     fs::dir_ls(extract_dir, full.names = TRUE, recursive = TRUE)
 }
+
+
 download_extract_zip_geo <- function(...) {
   # This ensures 'geo' is used regardless of what is in '...'
   download_extract_zip(geo_or_table = "geo", ...)
 }
+
+
+
 download_extract_zip_table <- function(...) {
   # This ensures 'geo' is used regardless of what is in '...'
   download_extract_zip(geo_or_table = "table", ...)
@@ -416,3 +424,4 @@ insert_slashes <- function(x) {
 
 
 
+resample <- function(x, ...) x[sample.int(length(x), ...)]

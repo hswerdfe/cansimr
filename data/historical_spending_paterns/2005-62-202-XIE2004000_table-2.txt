@@ -1,0 +1,20 @@
+Expenditure Category	Canada	Lowest quintile	Second quintile	Third quintile	Fourth quintile	Highest quintile
+Total expenditure	66857	22042	38659	57751	80451	135381
+Total current consumption	47484	20073	32029	43924	56694	84702
+Food	7135	3750	5440	6978	8333	11173
+Shelter	12614	6584	9176	11670	15362	20281
+Household operation	3091	1412	2114	2845	3658	5425
+Household furnishings and equipment	1969	564	1078	1713	2469	4023
+Clothing	2588	830	1502	2220	3106	5281
+Transportation	9073	2684	5731	8599	11000	17350
+Health care	1799	872	1474	1889	2007	2754
+Personal care	1094	459	767	1017	1302	1925
+Recreation	3918	971	2026	3224	4683	8685
+Reading materials and other printed matter	284	121	191	246	333	528
+Education	1219	511	544	802	1284	2952
+Tobacco products and alcoholic beverages	1422	756	1168	1523	1699	1962
+Games of chance (net)	278	210	259	292	282	347
+Miscellaneous expenditures	1001	349	560	906	1175	2016
+Personal taxes	13698	819	3792	8957	15825	39098
+Personal insurance payments and pension contributions	3921	535	1646	3561	5430	8435
+Gifts of money and contributions	1753	615	1193	1309	2503	3147

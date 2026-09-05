@@ -1,0 +1,36 @@
+Category	All Classes	Lowest Quintile	Second Quintile	Third Quintile	Fourth Quintile	Highest Quintile
+Income Range		Less than $20,530	$20,530 to $35,111	$35,111 to $52,976	$52,976 to $77,000	$77,000 and over
+Number of households in sample	14924	3293	3131	3084	2830	2586
+Estimated number of households	11280850	2256170	2256170	2256170	2256170	2256170
+Food	5880	3075	4670	5747	6955	8952
+Shelter	10092	5430	7112	9503	12220	16196
+Principal accommodation	9552	5334	6868	9112	11634	14811
+Rented living quarters	2260	3188	2921	2328	1772	1090
+Owned living quarters	5771	1265	2695	5256	8078	11559
+Water, fuel and electricity	1521	880	1252	1528	1784	2162
+Other accommodation	540	96	244	391	586	1385
+Household operation	2362	1149	1658	2176	2816	4012
+Communications	954	574	762	949	1112	1374
+Child care expenses	307	50	101	211	439	731
+Pet expenses	275	104	195	250	350	477
+Other household operation	826	420	600	766	915	1430
+Household furnishings and equipment	1489	503	886	1340	1780	2936
+Clothing	2201	699	1358	1976	2652	4319
+Transportation	6363	1813	4182	5997	7963	11862
+Private transportation	5790	1504	3771	5499	7364	10809
+Public transportation	574	309	410	498	599	1053
+Health care	1191	595	967	1209	1433	1750
+Personal care	693	321	510	632	825	1176
+Recreation	2947	855	1652	2662	3570	5995
+Reading materials and other printed matter	276	117	195	258	338	473
+Education	679	281	333	488	783	1510
+Tobacco products and alcoholic beverages	1214	622	937	1290	1462	1761
+Tobacco products and smokers' supplies	557	397	500	650	664	576
+Alcoholic beverages	657	226	436	641	797	1186
+Games of chance expense (net)	249	136	220	244	307	338
+Miscellaneous expenditures	814	222	480	789	959	1622
+Total current consumption	36450	15817	25158	34311	44062	62901
+Personal taxes	10965	533	3085	7558	13268	30384
+Personal insurance payments and pension contributions	2802	222	1040	2421	3967	6362
+Gifts of money and contributions	1144	414	792	1173	1219	2125
+Total expenditure	51362	16985	30075	45463	62515	101772

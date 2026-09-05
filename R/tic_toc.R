@@ -12,7 +12,6 @@ library(glueDo)
 #'   string containing R code to be evaluated.
 #'
 #' @return Invisibly returns the result of the evaluated expression.
-#' @export
 #'
 #' @examples
 #' # Timing a raw expression block

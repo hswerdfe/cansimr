@@ -34,7 +34,8 @@ cansim_table_children <- function(dat, coord, i_dim){
 
   
   coord_split <-
-    coord |>
+    coord |> 
+    as.character() |>
     str_split_1('\\.') 
 
   i_coord <- coord_split[i_dim]

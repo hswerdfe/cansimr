@@ -115,6 +115,7 @@ cansim_get <- function(
     fs::path(full_dir,file_name_parquet) |>
     arrow::read_parquet()
 
+  
   dat <- 
     if (cansim_table_needs_pivot(dat)){
       glueDo::glue_message('The table `{cansimTableNumber}`, needs to be pivoted we think. these are the origional columns before pivot. ({paste(colnames(dat), collapse = ", ")})')
@@ -123,11 +124,29 @@ cansim_get <- function(
     }else{
       dat
     }
-  if (! is.null( return_class)){
+  if (! is.null( return_class )){
     class(dat) <- c("cansim_tibble", class(dat))
   }
   if (attach_metadata){
     meta <- cansim_get_metadata(cansimTableNumber, language = language, ...)
+    #meta <- cansim_get_metadata(cansimTableNumber, language = 'fr')
+    should_new_data <- cansim_should_new_data_exist(x = meta, language = language)
+    if (should_new_data){
+      glue_message('It seems table {cansimTableNumber} is stale. deleting and Downloading new data.')
+      cansim_drop_table_hard_cache(cansimTableNumber)
+      
+      return(
+        cansim_get(
+              cansimTableNumber = cansimTableNumber, 
+              language = language, 
+              ...,
+              attach_metadata = attach_metadata,
+              attach_metadata_hierachy = attach_metadata_hierachy,
+              attach_dguid_summary = attach_dguid_summary,
+              return_class = return_class
+        )
+      )
+    }
     if (attach_metadata_hierachy){
       meta$members <- meta$members |> hierachys_attach(language = language)
     }
@@ -296,7 +315,7 @@ cansim_get_fulltable <- function(
 #' # Retrieve metadata in French
 #' meta_fr <- cansim_get_metadata(cansimTableNumber = '98-10-0055', language = 'fr')
 #' 
-#'    cansim_get_metadata(cansimTableNumber = '98-10-0055')
+#'    cansim_get_metadata(cansimTableNumber = '98-10-0055') |> class()
 #'    cansim_get_metadata(cansimTableNumber = '98-10-0055', language = 'fr')
 #'    cansim_get_metadata(cansimTableNumber=  '13-10-0418', language = 'french')
 #'    cansim_get_metadata(cansimTableNumber=  '13-10-0418', language = 'english')
@@ -370,18 +389,21 @@ cansim_get_metadata <- function(
             dat_raw |>
               janitor::clean_names() 
         })
-  
-  list(info = \(.dat){colnames(.dat)[[1]] %in% c('cube_title', 'titre_du_cube')}, 
-    dimensions = \(.dat){colnames(.dat)[[1]] %in% c('dimension_id', 'numero_didentification_de_la_dimension')},
-    members = \(.dat){length(intersect(colnames(.dat), c('member_id', 'numero_didentification_du_membre')))> 0 }, 
-    symbol = \(.dat){colnames(.dat)[[2]] %in% c('Symbol', 'symbole') },
-    survey = \(.dat){colnames(.dat)[[1]] %in% c('survey_code', 'code_denquete') },
-    subject = \(.dat){colnames(.dat)[[1]] %in% c('subject_code', 'code_du_sujet') },
-    note = \(.dat){colnames(.dat)[[1]] %in% c('note_id', 'numero_didentification_de_la_note') },
-    correction = \(.dat){colnames(.dat)[[1]] %in% c('correction_id', 'numero_didentification_de_la_correction') }
-  ) |> purrr::map(\(.func){
-      purrr::detect(meta, .func)
-  })
+  lst<- 
+    list(info = \(.dat){colnames(.dat)[[1]] %in% c('cube_title', 'titre_du_cube')}, 
+      dimensions = \(.dat){colnames(.dat)[[1]] %in% c('dimension_id', 'numero_didentification_de_la_dimension')},
+      members = \(.dat){length(intersect(colnames(.dat), c('member_id', 'numero_didentification_du_membre')))> 0 }, 
+      symbol = \(.dat){colnames(.dat)[[2]] %in% c('Symbol', 'symbole') },
+      survey = \(.dat){colnames(.dat)[[1]] %in% c('survey_code', 'code_denquete') },
+      subject = \(.dat){colnames(.dat)[[1]] %in% c('subject_code', 'code_du_sujet') },
+      note = \(.dat){colnames(.dat)[[1]] %in% c('note_id', 'numero_didentification_de_la_note') },
+      correction = \(.dat){colnames(.dat)[[1]] %in% c('correction_id', 'numero_didentification_de_la_correction') }
+    ) |> purrr::map(\(.func){
+        purrr::detect(meta, .func)
+      })
+  attr(lst, "language") <- clean_language2(language)
+  class(lst) <- c("cansim_metadata_list", class(lst))
+  lst
 }
 
 
@@ -440,37 +462,7 @@ cansim_get_cube_info <- function(language = cansim_default_language()){
     dplyr::relocate(subject_code  ,.before = subject) #|> 
     #mutate(days_covered = difftime(cube_end_date, cube_start_date, units = "days" )) |>
     #mutate(days_old = difftime(Sys.time(), release_time        , units = "days")) |>
-    
-    x <- 
-    cubes |>
-    dplyr::select(cansim_table_number, tidyselect::matches('dimension_name_(en|fr)$')) |>
-    pivot_longer(
-        cols = tidyselect::matches('dimension_name_(en|fr)$'),
-        names_to = "lang",
-        values_to = 'name',
-        names_pattern = "dimension_name_(en|fr)$"
-      ) |>
-    tidyr::separate_rows(name , sep = ",") |>
-    mutate(name = str_squish(name)) |>
-    tidyr::extract(col = name  , into = c("name2", "bracket"), 
-                   regex = "^(.*?)(?:\\s*\\((.+)\\))?$", 
-                   convert  = TRUE, remove = FALSE) |>
-      count(lang, name2, sort = TRUE)
-  
-      x |> 
-        anti_join(
-          x |> filter(name2 == 'Geography') |> distinct(cansim_table_number) ,
-          by = 'cansim_table_number'
-        ) |> 
-        distinct(cansim_table_number) |> print(n = 1000)
-    
-        dat <- cansim_get('37-10-0202')
-        md <- cansim_get_metadata('37-10-0202')
-  |>
-      filter(bracket != '') |>
-      count(name2, bracket, sort = TRUE) |>
-      View()
-  
+   
 
   cubes_dim <- 
     info_dat |> 
@@ -481,13 +473,7 @@ cansim_get_cube_info <- function(language = cansim_default_language()){
                    regex = "^(.*?)(?:\\s*\\((\\d+)\\))?$", convert  = TRUE) |>
     dplyr::distinct()
   
-  
-  cubes_dim |> 
-    filter(str_detect(clean_name(name) ,'^age.*15.*'))
-    
-    mutate(name = clean_name(name)) |>
-    count(name, sort = TRUE) |>
-    View()
+
 
   
   subject_dat <- 

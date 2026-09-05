@@ -13,9 +13,9 @@ require(glue)
 #'     a vector of integers
 #' @examples
 #'   cansim_geo_valid_fiscal_years()
-cansim_geo_valid_fiscal_years <- function(){
-  return(c(2011, 2016, 2021))
-}
+# cansim_geo_valid_fiscal_years <- function(){
+#   return(c(2011, 2016, 2021))
+# }
 
 #      2021     -     eco     -     Écoumène de population     -     fr
 #      2016     -     eco     -     Écoumène de population     -     fr
@@ -193,7 +193,6 @@ cansim_boundry_choices_maker <- function(){
 }
 
 cansim_boundry_choices <- cansim_boundry_choices_maker()
-#cansim_boundry_choices()
 
 
   

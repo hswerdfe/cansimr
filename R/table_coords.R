@@ -154,6 +154,7 @@ cansim_table_filter_root_vectors <- function(dat){
       tidyr::unite("coordinate", everything(), sep = ".")
   dat <- dat |> filter(!!sym(coord_id) %in% coords$coordinate)
   dat <- cansim_table_add_filter_string(dat, 'Filter root vectors only')
+  dat
 }
 
 cansim_name_vector <- function(meta, language, coord){
@@ -167,6 +168,7 @@ cansim_name_vector <- function(meta, language, coord){
   dim_nm <- cansim_default_dimension_name_col(language)
   
   coord |> 
+    as.character() |>
     str_split_1('\\.') |>
     purrr::imap(~{
       .mem_nm <- mems[mems[[dim_id]] == .y & mems[[mem_id]] == .x,][mem_nm]
